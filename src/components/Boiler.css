@@ -1,0 +1,440 @@
+.boiler-card {
+  width: 330px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #111827, #1f2937);
+  border: 1px solid #374151;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  color: white;
+  transition: 0.3s;
+}
+
+.boiler-card:hover {
+  transform: translateY(-5px);
+}
+
+.boiler-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.boiler-header h2 {
+  margin: 4px 0;
+  font-size: 20px;
+}
+
+.boiler-numero {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #94a3b8;
+}
+
+/* ESTADOS */
+
+.estado-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.estado-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.detenido {
+  background: #374151;
+}
+
+.detenido .estado-led {
+  background: #9ca3af;
+}
+
+.operando {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.operando .estado-led {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.advertencia {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.advertencia .estado-led {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+.crítico {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.crítico .estado-led {
+  background: #ef4444;
+  box-shadow: 0 0 12px #ef4444;
+}
+
+/* INDICADORES */
+
+.indicadores-superiores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.indicador {
+  background: #0f172a;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.indicador span {
+  display: block;
+  font-size: 9px;
+  color: #64748b;
+}
+
+.indicador strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+/* MÁQUINA */
+
+.boiler-maquina {
+  position: relative;
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.tanque {
+  position: relative;
+  width: 190px;
+  height: 285px;
+  border: 6px solid #475569;
+  border-radius: 60px 60px 30px 30px;
+  background:
+    linear-gradient(
+      90deg,
+      #475569 0%,
+      #cbd5e1 22%,
+      #f8fafc 48%,
+      #94a3b8 70%,
+      #334155 100%
+    );
+  box-shadow:
+    inset -10px 0 18px rgba(0, 0, 0, 0.25),
+    0 15px 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.tanque-activo {
+  box-shadow:
+    0 0 20px rgba(14, 165, 233, 0.3),
+    0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.reflejo {
+  position: absolute;
+  width: 25px;
+  height: 220px;
+  top: 30px;
+  left: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 4;
+}
+
+.placa-boiler {
+  position: absolute;
+  width: 100%;
+  top: 18px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #1e293b;
+  font-weight: 900;
+  z-index: 5;
+}
+
+/* VISOR */
+
+.visor {
+  position: absolute;
+  width: 95px;
+  height: 170px;
+  left: 30px;
+  top: 60px;
+  border: 4px solid #334155;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 3;
+}
+
+.agua {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(#38bdf8, #0284c7, #075985);
+  transition: height 0.7s ease;
+}
+
+.agua::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.ola {
+  position: absolute;
+  width: 150%;
+  height: 15px;
+  left: -25%;
+  top: -7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ola1 {
+  animation: ola 3s linear infinite;
+}
+
+.ola2 {
+  animation: ola 5s linear infinite reverse;
+}
+
+@keyframes ola {
+  0% {
+    transform: translateX(-8px);
+  }
+
+  50% {
+    transform: translateX(8px);
+  }
+
+  100% {
+    transform: translateX(-8px);
+  }
+}
+
+/* MEDIDAS VISOR */
+
+.marcador {
+  position: absolute;
+  right: 4px;
+  font-size: 7px;
+  color: white;
+  z-index: 4;
+}
+
+.marcador-100 {
+  top: 5px;
+}
+
+.marcador-75 {
+  top: 25%;
+}
+
+.marcador-50 {
+  top: 50%;
+}
+
+.marcador-25 {
+  top: 75%;
+}
+
+/* TEMPERATURA */
+
+.termometro {
+  position: absolute;
+  right: 20px;
+  top: 80px;
+  z-index: 5;
+  text-align: center;
+}
+
+.termometro-barra {
+  width: 12px;
+  height: 120px;
+  background: #1e293b;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+}
+
+.mercurio {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(#fb923c, #ef4444);
+  transition: height 0.5s ease;
+}
+
+.termometro span {
+  font-size: 18px;
+}
+
+.temperatura-display {
+  position: absolute;
+  right: 8px;
+  top: 225px;
+  color: #111827;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.nivel-display {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  color: #111827;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+/* TUBOS */
+
+.tuberia {
+  position: absolute;
+  width: 25px;
+  height: 70px;
+  top: 0;
+  background: linear-gradient(90deg, #475569, #cbd5e1, #475569);
+  border: 3px solid #334155;
+}
+
+.entrada {
+  left: 88px;
+}
+
+.salida {
+  right: 88px;
+}
+
+/* SOPORTE */
+
+.soportes {
+  position: absolute;
+  bottom: -3px;
+  width: 150px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.soportes div {
+  width: 30px;
+  height: 20px;
+  background: #475569;
+  border-radius: 0 0 5px 5px;
+}
+
+/* CONTROLES */
+
+.grupo-control {
+  margin-top: 15px;
+}
+
+.control-titulo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.control-botones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-botones button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  background: #0f172a;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.control-botones button:hover {
+  background: #334155;
+}
+
+.control-botones button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.barra-control {
+  flex: 1;
+  height: 7px;
+  border-radius: 5px;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.progreso {
+  height: 100%;
+  transition: width 0.5s;
+}
+
+.progreso.volumen {
+  background: linear-gradient(90deg, #0369a1, #38bdf8);
+}
+
+.progreso.temperatura {
+  background: linear-gradient(90deg, #facc15, #ef4444);
+}
+
+/* POWER */
+
+.boton-power {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  background: #0f172a;
+  color: #94a3b8;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.boton-power span {
+  margin-right: 7px;
+}
+
+.boton-power.encendido {
+  color: #4ade80;
+  border-color: #166534;
+}
+
+.boton-power:hover {
+  background: #1e293b;
+}

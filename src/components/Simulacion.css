@@ -1,0 +1,697 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.simulacion-page {
+  min-height: 100vh;
+  padding: 30px 20px;
+  background-color: #f4f4f4;
+}
+
+.simulacion-contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.titulo-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.titulo-panel h1 {
+  margin: 5px 0;
+  font-size: 30px;
+  color: #222;
+}
+
+.titulo-panel p {
+  margin: 0;
+  color: #666;
+}
+
+.etiqueta-superior,
+.card-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #1976d2;
+}
+
+/* ESTADO GENERAL */
+
+.estado-general {
+  padding: 10px 15px;
+  border-radius: 6px;
+  background-color: #e0e0e0;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.estado-general span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background-color: #777;
+}
+
+.estado-general.activo {
+  background-color: #dff3e4;
+  color: #2e7d32;
+}
+
+.estado-general.activo span {
+  background-color: #2e7d32;
+}
+
+/* SELECTOR */
+
+.selector-unidad {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selector-unidad span {
+  display: block;
+  font-size: 10px;
+  color: #777;
+}
+
+.selector-unidad strong {
+  font-size: 16px;
+}
+
+.selector-botones {
+  display: flex;
+  gap: 10px;
+}
+
+.selector-botones button {
+  padding: 9px 14px;
+  border: 1px solid #ccc;
+  background-color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.selector-botones button:hover {
+  background-color: #f0f0f0;
+}
+
+.selector-botones .seleccionado {
+  background-color: #1976d2;
+  color: white;
+  border-color: #1976d2;
+}
+
+/* GRID */
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* TARJETAS */
+
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header-simple {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.icono-card {
+  font-size: 22px;
+}
+
+/* ESTADO BOILER */
+
+.estado-mini {
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.estado-mini.detenido {
+  background-color: #eee;
+  color: #666;
+}
+
+.estado-mini.operando {
+  background-color: #dff3e4;
+  color: #2e7d32;
+}
+
+/* BOILER */
+
+.boiler-card-claro {
+  min-height: 500px;
+}
+
+.maquina-area {
+  position: relative;
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+
+.boiler-visual {
+  position: relative;
+  width: 190px;
+  height: 280px;
+
+  border: 5px solid #777;
+  border-radius: 50px 50px 25px 25px;
+
+  background-color: #d9d9d9;
+
+  overflow: hidden;
+}
+
+/* TUBERÍAS */
+
+.tuberia-superior {
+  position: absolute;
+  top: 10px;
+  width: 25px;
+  height: 60px;
+  background-color: #999;
+  border: 2px solid #666;
+}
+
+.tuberia-superior span {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  color: #555;
+}
+
+.entrada-tubo {
+  left: 38%;
+}
+
+.salida-tubo {
+  right: 38%;
+}
+
+/* NOMBRE */
+
+.boiler-nombre {
+  position: absolute;
+  top: 18px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  color: #444;
+}
+
+/* VISOR */
+
+.visor-agua {
+  position: absolute;
+
+  width: 90px;
+  height: 165px;
+
+  top: 60px;
+  left: 28px;
+
+  border: 3px solid #555;
+  border-radius: 10px;
+
+  background-color: #e9eef2;
+
+  overflow: hidden;
+}
+
+.agua-visual {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: #42a5f5;
+
+  transition: height 0.5s;
+}
+
+.onda {
+  display: none;
+}
+
+.marca {
+  position: absolute;
+  right: 3px;
+  color: white;
+  font-size: 7px;
+}
+
+.marca100 {
+  top: 5px;
+}
+
+.marca75 {
+  top: 25%;
+}
+
+.marca50 {
+  top: 50%;
+}
+
+.marca25 {
+  top: 75%;
+}
+
+.porcentaje-agua {
+  position: absolute;
+  top: 48%;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 17px;
+}
+
+/* TERMÓMETRO */
+
+.termometro-boiler {
+  position: absolute;
+  right: 25px;
+  top: 80px;
+}
+
+.termometro-tubo {
+  position: relative;
+  width: 12px;
+  height: 110px;
+
+  background-color: white;
+
+  border: 2px solid #555;
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.termometro-nivel {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: #e53935;
+
+  transition: height 0.5s;
+}
+
+.termometro-bola {
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+  background-color: #e53935;
+
+  margin-left: -4px;
+  margin-top: -2px;
+}
+
+.temperatura-boiler {
+  position: absolute;
+  right: 10px;
+  top: 220px;
+
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* PIES */
+
+.pies-boiler {
+  position: absolute;
+  bottom: 0;
+
+  width: 140px;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+.pies-boiler div {
+  width: 30px;
+  height: 20px;
+  background-color: #777;
+}
+
+/* RESUMEN */
+
+.resumen-boiler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  margin-top: 15px;
+}
+
+.resumen-boiler div {
+  padding: 12px;
+  background-color: #f7f7f7;
+  border-radius: 6px;
+}
+
+.resumen-boiler span {
+  display: block;
+  font-size: 10px;
+  color: #777;
+}
+
+.resumen-boiler strong {
+  font-size: 18px;
+}
+
+/* ESTADO SISTEMA */
+
+.estado-lista {
+  margin-top: 15px;
+}
+
+.estado-fila {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #eee;
+
+  font-size: 13px;
+}
+
+.estado-fila span {
+  color: #666;
+}
+
+.texto-verde {
+  color: green !important;
+}
+
+.texto-naranja {
+  color: #ef6c00 !important;
+}
+
+.texto-rojo {
+  color: #d32f2f !important;
+}
+
+/* MENSAJE */
+
+.mensaje-sistema {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.mensaje-sistema.info {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.mensaje-sistema.exito {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.mensaje-sistema.advertencia {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.mensaje-sistema.peligro {
+  background-color: #fdecea;
+  color: #c62828;
+}
+
+.mensaje-punto {
+  display: none;
+}
+
+/* VÁLVULAS */
+
+.estado-valvulas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  margin: 20px 0;
+}
+
+.estado-valvulas div {
+  padding: 12px;
+
+  background-color: #f7f7f7;
+
+  border: 1px solid #ddd;
+
+  border-radius: 6px;
+}
+
+.estado-valvulas span {
+  display: block;
+  font-size: 11px;
+  color: #777;
+}
+
+.estado-valvulas strong {
+  font-size: 12px;
+}
+
+/* BOTONES */
+
+.botones-valvula {
+  display: grid;
+  gap: 10px;
+}
+
+.botones-valvula button {
+  padding: 11px;
+
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.btn-entrada {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-salida {
+  background-color: #ff9800;
+  color: white;
+}
+
+.btn-cerrar {
+  background-color: #757575;
+  color: white;
+}
+
+/* TEMPERATURA */
+
+.temperatura-objetivo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 20px;
+}
+
+.input-temperatura input {
+  width: 70px;
+  padding: 8px;
+
+  border: 1px solid #ccc;
+  border-radius: 4px;
+
+  text-align: center;
+}
+
+.slider-temperatura {
+  width: 100%;
+
+  margin: 20px 0;
+
+  accent-color: #1976d2;
+}
+
+.temperaturas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.temperaturas-grid div {
+  padding: 15px;
+
+  background-color: #f7f7f7;
+
+  border-radius: 6px;
+}
+
+.temperaturas-grid span {
+  display: block;
+  font-size: 11px;
+  color: #777;
+}
+
+.temperaturas-grid strong {
+  font-size: 22px;
+}
+
+.resistencia-panel {
+  margin-top: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px;
+
+  background-color: #f7f7f7;
+
+  border-radius: 6px;
+}
+
+.led-resistencia {
+  width: 12px;
+  height: 12px;
+
+  background-color: #aaa;
+
+  border-radius: 50%;
+}
+
+.led-resistencia.encendida {
+  background-color: red;
+}
+
+/* CONTROL SIMULACIÓN */
+
+.control-simulacion {
+  margin-top: 20px;
+
+  padding: 20px;
+
+  background-color: white;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.control-simulacion h2 {
+  margin: 5px 0;
+}
+
+.control-simulacion p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+}
+
+.acciones-simulacion {
+  display: flex;
+  gap: 10px;
+}
+
+.acciones-simulacion button {
+  padding: 11px 16px;
+
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.btn-simulacion.iniciar {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-simulacion.detener {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.btn-reiniciar {
+  background-color: #757575;
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-panel,
+  .selector-unidad,
+  .control-simulacion {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .selector-botones {
+    flex-wrap: wrap;
+  }
+}

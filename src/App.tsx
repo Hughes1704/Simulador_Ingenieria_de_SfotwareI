@@ -1,8 +1,9 @@
-import Home from './components/Home'
-import './App.css'
+import Simulacion from "./components/Simulacion";
 
 function App() {
-  return <Home />
+  return (
+    <Simulacion />
+  );
 }
 
-export default App
+export default App;
