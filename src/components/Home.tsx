@@ -1,6 +1,10 @@
-import './Home.css'
+import { useNavigate } from "react-router-dom";
+import "./Home.css";
 
 function Home() {
+  // Inicializamos la función de navegación
+  const navigate = useNavigate();
+
   return (
     <div className="home">
       {/* Header */}
@@ -14,17 +18,21 @@ function Home() {
         <div className="hero-content">
           <h2>Simula el comportamiento del agua</h2>
           <p>
-            Explora cómo cambia el volumen del agua según su temperatura.
-            Una herramienta educativa para entender conceptos de física e ingeniería.
+            Explora cómo cambia el volumen del agua según su temperatura. Una
+            herramienta educativa para entender conceptos de física e
+            ingeniería.
           </p>
 
           <div className="buttons">
-            <button className="btn-primary">
+            {/* Agregamos el evento onClick para navegar a /simulacion */}
+            <button
+              className="btn-primary"
+              onClick={() => navigate("/simulacion")}
+            >
               Iniciar Simulación
             </button>
-            <button className="btn-secondary">
-              Ver Documentación
-            </button>
+
+            <button className="btn-secondary">Ver Documentación</button>
           </div>
         </div>
       </main>
@@ -33,11 +41,16 @@ function Home() {
       <section className="features">
         <div className="feature-card">
           <h3>Temperatura</h3>
-          <p>Controla y visualiza el cambio de temperatura del agua en tiempo real.</p>
+          <p>
+            Controla y visualiza el cambio de temperatura del agua en tiempo
+            real.
+          </p>
         </div>
         <div className="feature-card">
           <h3>Volumen</h3>
-          <p>Observa cómo se expande o contrae el volumen según la temperatura.</p>
+          <p>
+            Observa cómo se expande o contrae el volumen según la temperatura.
+          </p>
         </div>
         <div className="feature-card">
           <h3>Educativo</h3>
@@ -50,7 +63,7 @@ function Home() {
         <p>© 2026 - Simulador de Volumen y Temperatura | Grupo 3</p>
       </footer>
     </div>
-  )
+  );
 }
 
-export default Home
+export default Home;
